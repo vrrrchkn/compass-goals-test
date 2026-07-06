@@ -1,0 +1,25 @@
+<div class="settings-container">
+  <div class="override-section">
+    <h3>Route Override</h3>
+    <p class="override-description">
+      Toggle routes to bypass auth guards. When a route is enabled, you can
+      view that page regardless of your access state. An orange notification
+      bar will appear when you're browsing with overridden permissions.
+    </p>
+    <div class="override-routes">
+      @for (route of availableOverrideRoutes; track route.path) {
+        <div class="override-route-item">
+          <mat-icon
+            class="override-toggle"
+            [class.active]="isRouteOverridden(route.path)"
+            (click)="toggleOverridePath(route.path)"
+          >
+            {{ isRouteOverridden(route.path) ? 'toggle_on' : 'toggle_off' }}
+          </mat-icon>
+          <span class="route-path">{{ route.path }}</span>
+          <span class="route-label">{{ route.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+.content-container {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  // The routed component fills remaining space after the dev-status-bar.
+  // Angular inserts the routed component as a sibling immediately after <router-outlet>.
+  ::ng-deep router-outlet + * {
+    flex: 1;
+    overflow: auto;
+    min-height: 0;
+  }
+
+  app-redeployment-warning {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+  }
+}

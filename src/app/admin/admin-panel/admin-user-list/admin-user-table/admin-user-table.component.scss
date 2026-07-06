@@ -1,0 +1,136 @@
+:host {
+  display: block;
+}
+
+.table-wrapper {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow-y: auto;
+  overflow-x: auto;
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+  background: #fafafa;
+
+  table.mat-mdc-table {
+    width: 100%;
+    min-width: 800px;
+    table-layout: fixed;
+
+    // Fixed column widths to prevent resizing on filter
+    .mat-column-userName { width: 22%; }
+    .mat-column-questionOne { width: 30%; }
+    .mat-column-questionTwo { width: 30%; }
+    .mat-column-accessState { 
+      width: 18%; 
+      padding-right: 24px;
+    }
+
+    // Header row styling
+    tr.mat-mdc-header-row,
+    tr.mat-header-row {
+      background: #f5f7fa;
+    }
+
+    th.mat-header-cell,
+    th.mat-mdc-header-cell {
+      padding: 12px 16px !important;
+      font-size: 12px;
+      font-weight: 600;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    td.mat-cell,
+    td.mat-mdc-cell {
+      padding: 10px 16px !important;
+      font-size: 13px;
+      color: #333;
+      border-bottom: 1px solid #f0f0f0;
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        .avatar {
+          width: 28px;
+          height: 28px;
+          border-radius: 50%;
+          object-fit: cover;
+        }
+
+        .name {
+          font-weight: 500;
+        }
+      }
+    }
+
+    // Alternating row backgrounds
+    tr.mat-mdc-row:nth-child(even),
+    tr.mat-row:nth-child(even) {
+      background: #fafbfc;
+    }
+
+    // Hover effect
+    tr.mat-mdc-row:hover,
+    tr.mat-row:hover {
+      background: #f0f4ff;
+    }
+
+    .update-btn {
+      cursor: pointer;
+    }
+
+    .status-container {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+
+      .status-date {
+        font-size: 0.85em;
+        color: #666;
+      }
+    }
+
+    .mat-column-questionOne,
+    .mat-column-questionTwo {
+      max-width: 300px;
+      white-space: pre-wrap;
+      padding-right: 24px;
+    }
+  }
+
+  .empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    color: #757575;
+    text-align: center;
+    background: #fafafa;
+    
+    mat-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 12px;
+      color: #bdbdbd;
+    }
+    
+    p {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+    }
+  }
+}
+
+// Highlight the active filter option in the dropdown
+::ng-deep .mat-mdc-menu-item.selected {
+  background: #e3f2fd;
+  font-weight: 600;
+}

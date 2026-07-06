@@ -1,43 +1,82 @@
 {
   "name": "compass-goals-test",
   "version": "0.0.0",
+  "type": "module",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
-  },
-  "prettier": {
-    "printWidth": 100,
-    "singleQuote": true,
-    "overrides": [
-      {
-        "files": "*.html",
-        "options": {
-          "parser": "angular"
-        }
-      }
-    ]
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:rules": "firebase emulators:exec --only firestore 'JEST_RULES=1 jest firestore.rules.spec.ts'",
+    "lint": "ng lint",
+    "lintfix": "ng lint --fix",
+    "code-check": "ngc --noEmit && sass src:dist/css-check --no-source-map && rm -rf dist/css-check && npm run lintfix",
+    "analyze": "ng build --stats-json && esbuild-visualizer --metadata dist/compass-goals-test/stats.json --filename dist/compass-goals-test/bundle-analysis.html && open dist/compass-goals-test/bundle-analysis.html"
   },
   "private": true,
-  "packageManager": "npm@10.9.0",
   "dependencies": {
-    "@angular/common": "^21.1.0",
-    "@angular/compiler": "^21.1.0",
-    "@angular/core": "^21.1.0",
-    "@angular/forms": "^21.1.0",
-    "@angular/platform-browser": "^21.1.0",
-    "@angular/router": "^21.1.0",
+    "@angular/animations": "^21.2.15",
+    "@angular/cdk": "^21.2.13",
+    "@angular/common": "^21.2.15",
+    "@angular/compiler": "^21.2.15",
+    "@angular/core": "^21.2.15",
+    "@angular/fire": "^21.0.0-rc.0",
+    "@angular/forms": "^21.2.15",
+    "@angular/material": "^21.2.13",
+    "@angular/platform-browser": "^21.2.15",
+    "@angular/platform-browser-dynamic": "^21.2.15",
+    "@angular/router": "^21.2.15",
+    "@ngrx/signals": "^21.1.0",
+    "core-js": "^3.37.1",
+    "cross-fetch": "^4.0.0",
+    "crypto-es": "^2.1.0",
+    "dotenv": "^17.2.2",
+    "eslint": "^9.35.0",
+    "firebase": "^12.14.0",
+    "globalthis": "^1.0.4",
+    "proxy-polyfill": "^0.3.2",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
   "devDependencies": {
-    "@angular/build": "^21.1.0",
-    "@angular/cli": "^21.1.0",
-    "@angular/compiler-cli": "^21.1.0",
-    "jsdom": "^27.1.0",
-    "typescript": "~5.9.2",
-    "vitest": "^4.0.8"
+    "@angular-eslint/builder": "^21.4.0",
+    "@angular-eslint/eslint-plugin": "^21.4.0",
+    "@angular-eslint/eslint-plugin-template": "^21.4.0",
+    "@angular-eslint/schematics": "^21.4.0",
+    "@angular-eslint/template-parser": "^21.4.0",
+    "@angular/build": "^21.2.13",
+    "@angular/cli": "^21.2.13",
+    "@angular/compiler-cli": "^21.2.15",
+    "@firebase/rules-unit-testing": "^5.0.1",
+    "firebase-tools": "^14.27.0",
+    "@ngx-env/builder": "^21.0.1",
+    "@tech4good/angular-schematics": "^21.3.0",
+    "@types/estree": "^1.0.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^18.19.47",
+    "@typescript-eslint/eslint-plugin": "^8.44.0",
+    "@typescript-eslint/parser": "^8.44.0",
+    "@typescript-eslint/types": "^8.44.0",
+    "@typescript-eslint/utils": "^8.44.0",
+    "@testing-library/angular": "^17.3.6",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/user-event": "^14.6.1",
+    "esbuild-visualizer": "^0.7.0",
+    "eslint-config-google": "^0.14.0",
+    "jest": "^30.4.2",
+    "jest-environment-jsdom": "^30.4.1",
+    "jest-preset-angular": "^16.1.5",
+    "typescript": "~5.9.3",
+    "whatwg-fetch": "^3.6.20",
+    "ts-jest": "^29.3.4",
+    "ts-jest-mock-import-meta": "^1.3.0",
+    "ts-node": "^10.9.2"
+  },
+  "overrides": {
+    "firebase": "$firebase",
+    "@types/node": "^18.19.47"
   }
 }

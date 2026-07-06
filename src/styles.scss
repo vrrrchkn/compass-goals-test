@@ -1,1 +1,48 @@
 /* You can add global styles to this file, and also import other style files */
+@use 'styles/variables' as *;
+@use 'styles/cdk-overrides';
+
+html, body, app-root {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-family: 'Inter', "Helvetica Neue", sans-serif;
+}
+
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+body {
+  background-color: $bg-primary;
+}
+/* --- Global Animations --- */
+.animate-fade-in {
+  animation: fadeIn 400ms ease-in forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Stagger Utilities */
+.stagger-container {
+}
+
+@for $i from 1 through 10 {
+  .stagger-container > :nth-child(#{$i}).animate-fade-in-up {
+    animation-delay: #{$i * 150 - 150}ms;
+  }
+}

@@ -1,0 +1,80 @@
+.early-access-container {
+  align-items: stretch;
+  width: 100%;
+  height: calc(100% - 70px);
+  padding: 50px 100px;
+  overflow-y: auto;
+  color: #303030;
+  font-size: 1.1rem;
+
+  .agree-container {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 10px;
+
+    input {
+      width: auto;
+      height: auto;
+      margin: 0 10px 0 0;
+    }
+
+    .permission-text {
+      margin-left: 10px;
+      display: inline-block;
+    }
+  }
+
+  .loading-container {
+    display: flex;
+    margin-top: 100px;
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #6e84f8;
+  }
+
+  .subtitle {
+    color: #888;
+    font-size: 1.1rem;
+    margin-top: -10px;
+    margin-bottom: 30px;
+  }
+
+  .content-split {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    width: 100%;
+
+    @media (max-width: 900px) {
+      flex-direction: column;
+    }
+
+    .text-section {
+      flex: 1;
+      max-width: 600px;
+    }
+  }
+
+  .survey-graphic {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: sticky;
+    top: 50px;
+    margin-top: 0;
+    width: 100%;
+    mix-blend-mode: multiply;
+
+    img {
+      max-width: 100%;
+      height: auto;
+      max-height: 500px;
+      object-fit: contain;
+      filter: contrast(1.2) brightness(1.1);
+    }
+  }
+}

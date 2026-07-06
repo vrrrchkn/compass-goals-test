@@ -1,0 +1,52 @@
+<app-admin-user-counts [counts]="counts()" (refresh)="refreshCounts()"></app-admin-user-counts>
+
+<div class="table-section">
+  <div class="section-header">
+    <h3>
+      Waitlist
+      <mat-icon matTooltip="Displays users currently on the waitlist. Sorted by time waiting.">info_outline</mat-icon>
+    </h3>
+  </div>
+
+  <app-admin-user-table 
+    [dataSource]="waitingUsers()"
+    [displayedColumns]="displayedColumns"
+    [accessOptions]="accessOptions"
+    (updateState)="updateState($event.user, $event.key, $event.value)">
+  </app-admin-user-table>
+
+  @if (waitingUsers().length >= limitState()) {
+    <div class="load-more-container">
+      <button mat-button class="load-more-btn" (click)="loadMore()">Load More (Showing {{limitState()}})</button>
+    </div>
+  }
+</div>
+
+<div class="table-section">
+  <div class="section-header">
+    <h3>
+      Other Users
+      <mat-icon matTooltip="Displays all other users. Sorted by most recently updated.">info_outline</mat-icon>
+    </h3>
+  </div>
+
+  <app-admin-user-table 
+    [dataSource]="otherUsers()"
+    [displayedColumns]="displayedColumns"
+    [accessOptions]="accessOptions"
+    [sortable]="true"
+    [sortActive]="otherSortState().active"
+    [sortDirection]="otherSortState().direction"
+    [showFilter]="true"
+    [filterState]="filterState()"
+    (sortChange)="onOtherSortChange($event)"
+    (updateState)="updateState($event.user, $event.key, $event.value)"
+    (filterChange)="filterState.set($event)">
+  </app-admin-user-table>
+
+  @if (otherUsersFetchedCount() >= otherLimitState()) {
+    <div class="load-more-container">
+      <button mat-button class="load-more-btn" (click)="loadMoreOther()">Load More (Showing {{otherLimitState()}})</button>
+    </div>
+  }
+</div>

@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+.count-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f5f5f5;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+
+  .label {
+    color: #666;
+  }
+
+  .value {
+    font-weight: 600;
+    color: #1976d2;
+  }
+}

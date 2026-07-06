@@ -1,0 +1,25 @@
+<app-navbar></app-navbar>
+@if (waitlistData(); as data) {
+<div class="early-access-container">
+  <div class="content-split">
+    <div class="text-section">
+      <!-- Core questions on motivation and desired value -->
+      @if (data.currentUser.accessState === AccessState.SUBMIT_INTEREST) {
+      <div animate.enter="animate-fade-in">
+        <h1>Hello and Welcome! 👋</h1>
+        <p class="subtitle">Please help us understand your context and needs so that we know how to best support you!</p>
+        <app-survey-form [loading]="loading()" (submitSurvey)="submitInterest($event)"></app-survey-form>
+      </div>
+      } @else if (data.currentUser.accessState === AccessState.WAITING) {
+      <!-- Waiting list position and path for going getting access early -->
+      @let position = positionText$ | async;
+      @let total = totalWaiting$ | async;
+      <app-waitlist-view [positionText]="position" [totalWaiting]="total" [outreachLeadName]="outreachLeadName" [outreachLeadEmail]="outreachLeadEmail"></app-waitlist-view>
+      }
+    </div>
+    <div animate.enter="animate-fade-in" class="survey-graphic">
+      <img src="/images/abstract.png" alt="Abstract survey graphic" />
+    </div>
+  </div>
+</div>
+}

@@ -1,0 +1,67 @@
+:host {
+  display: block;
+
+  .settings-container {
+    .override-section {
+      padding: 20px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      background: #fafafa;
+
+      h3 {
+        margin: 0 0 8px 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+      }
+
+      .override-description {
+        margin: 0 0 16px 0;
+        font-size: 13px;
+        color: #666;
+        line-height: 1.4;
+      }
+
+      .override-routes {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        .override-route-item {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 8px 12px;
+          border-radius: 6px;
+          background: #fff;
+          border: 1px solid #e0e0e0;
+
+          .override-toggle {
+            cursor: pointer;
+            font-size: 28px;
+            width: 28px;
+            height: 28px;
+            color: #999;
+            transition: color 0.2s ease;
+
+            &.active {
+              color: #f57c00;
+            }
+          }
+
+          .route-path {
+            font-family: monospace;
+            font-size: 13px;
+            color: #333;
+            min-width: 120px;
+          }
+
+          .route-label {
+            font-size: 13px;
+            color: #888;
+          }
+        }
+      }
+    }
+  }
+}

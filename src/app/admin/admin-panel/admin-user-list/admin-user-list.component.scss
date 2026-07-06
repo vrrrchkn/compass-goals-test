@@ -1,0 +1,66 @@
+:host {
+  display: block;
+
+  .note {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #666;
+    background: #e3f2fd;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+
+    .info-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+      color: #1976d2;
+    }
+  }
+
+  .table-section {
+    margin-bottom: 40px;
+
+    .section-header {
+      margin-bottom: 16px;
+
+      h3 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        font-size: 18px;
+        font-weight: 500;
+        color: #333;
+
+        mat-icon {
+          font-size: 18px;
+          width: 18px;
+          height: 18px;
+          color: #888;
+          cursor: help;
+        }
+      }
+    }
+  }
+
+
+
+  .load-more-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+
+    .load-more-btn {
+      color: #1976d2;
+    }
+  }
+}
+
+// Highlight the active filter option in the dropdown
+::ng-deep .mat-mdc-menu-item.selected {
+  background: #e3f2fd;
+  font-weight: 600;
+}

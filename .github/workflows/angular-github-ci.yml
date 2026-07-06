@@ -1,0 +1,125 @@
+# This workflow will do a clean installation of node dependencies, cache/restore them, build the source code and run the linter on the relevant version of node
+# For more information see: https://help.github.com/actions/language-and-framework-guides/using-nodejs-with-github-actions
+
+name: ⚡ Angular Github CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master, main, develop]
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    strategy:
+      matrix:
+        node-version: [22.x]
+
+    steps:
+      - name: 🚀 Start Job
+        run: echo "Job triggered by ${{ github.event_name }} event on ${{ github.ref }}"
+
+      - name: 📂 Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 🔧 Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - name: 📊 Environment Info
+        run: |
+          echo "🖥️ Node version: $(node -v)"
+          echo "📦 NPM version: $(npm -v)"
+          echo "🏠 Working directory: $(pwd)"
+
+      - name: ⚡ Cache Dependencies
+        uses: actions/cache@v4
+        id: npm-cache
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node-
+
+      - name: 📦 Install Dependencies
+        if: steps.npm-cache.outputs.cache-hit != 'true'
+        run: npm ci
+
+      - name: 🔍 Lint Code
+        run: npm run lint
+
+      - name: 🧪 Test Code
+        run: npm run test
+
+      - name: 🛡️ Test Firestore Rules
+        run: npm run test:rules
+
+      - name: 🏗️ Build Project
+        run: npm run build
+
+      - name: 📋 List Distribution Files
+        run: ls -la ./dist
+
+      - name: 💾 Cache Build
+        uses: actions/cache@v4
+        with:
+          path: ./dist
+          key: ${{ runner.os }}-build-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-build-
+
+      - name: 📝 Generate Build Report
+        run: |
+          echo "### 🏗️ Build Summary" > build-report.md
+          echo "- 🌟 Branch: ${{ github.ref_name }}" >> build-report.md
+          echo "- 🔄 Commit: ${{ github.sha }}" >> build-report.md
+          echo "- 👤 Author: ${{ github.actor }}" >> build-report.md
+          echo "- ⏱️ Time: $(date)" >> build-report.md
+
+      - name: 📌 Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-build
+          path: dist/
+          retention-days: 1
+
+      - name: ✅ Notify Success
+        if: success()
+        uses: sarisia/actions-status-discord@v1
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          title: ✅ Build Succeeded
+          description: |
+            PR: ${{ github.event.pull_request.number || 'N/A' }}
+            Title: ${{ github.event.pull_request.title || github.ref_name }}
+            Triggered by: ${{ github.actor }}
+            Link: ${{ github.event.pull_request.html_url || 'N/A' }}
+          color: 0x36a64f
+          username: 🤖 Github Actions
+          avatar_url: https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png
+        
+      - name: ❌ Notify Failure
+        if: failure()
+        uses: sarisia/actions-status-discord@v1
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          title: ❌ Build Failed
+          description: |
+            PR: ${{ github.event.pull_request.number || 'N/A' }}
+            Title: ${{ github.event.pull_request.title || github.ref_name }}
+            Triggered by: ${{ github.actor }}
+            Link: ${{ github.event.pull_request.html_url || 'N/A' }}
+          color: 0xff0000
+          username: 🤖 Github Actions
+          avatar_url: https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png
+
+      - name: 🏁 Job Status
+        run: echo "🏁 Job status is ${{ job.status }}"

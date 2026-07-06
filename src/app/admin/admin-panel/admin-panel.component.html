@@ -1,0 +1,29 @@
+<div class="admin-panel-container">
+  <!-- Tab Navigation -->
+  <div class="tab-bar">
+    <button
+      class="tab-button"
+      [class.active]="activeTab() === 'users'"
+      (click)="setTab('users')"
+    >
+      <mat-icon>people</mat-icon>
+      <span>Users</span>
+    </button>
+    <button
+      class="tab-button"
+      [class.active]="activeTab() === 'settings'"
+      (click)="setTab('settings')"
+    >
+      <mat-icon>settings</mat-icon>
+      <span>Settings</span>
+    </button>
+  </div>
+
+  <!-- Tab Content -->
+  @if (activeTab() === 'users') {
+    <app-admin-user-list></app-admin-user-list>
+  }
+  @if (activeTab() === 'settings') {
+    <app-admin-settings></app-admin-settings>
+  }
+</div>

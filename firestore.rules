@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+
+    // ─── Users ───────────────────────────────────────────────────────────
+    // Create: only the user themselves (auth.uid == document ID). Users cannot set isAdmin to true.
+    // Read:   publicly readable (any authenticated user)
+    // Update: only the user themselves or admins. Regular users are restricted from modifying state bypasses or sensitive lists.
+    // Delete: only the user themselves or admins.
+    match /users/{userId} {
+      allow create: if request.auth != null
+                    && request.auth.uid == userId
+                    && (!('isAdmin' in request.resource.data) || request.resource.data.isAdmin == false || isAdmin());
+      allow read:   if request.auth != null;
+      allow update: if request.auth != null
+                    && (isAdmin() || (
+                        request.auth.uid == userId
+                        // Cannot grant themselves admin privileges
+                        && (!('isAdmin' in request.resource.data) || request.resource.data.isAdmin == resource.data.isAdmin)
+                        // Cannot alter adminOverridePaths
+                        && (!('adminOverridePaths' in request.resource.data) || request.resource.data.adminOverridePaths == resource.data.adminOverridePaths)
+                        // Must follow accessState transitions if changing accessState
+                        && (!('accessState' in request.resource.data) 
+                            || request.resource.data.accessState == resource.data.accessState
+                            || (resource.data.accessState == '01 - submit interest' && request.resource.data.accessState == '02 - waiting')
+                            || (resource.data.accessState == '03 - consent' && request.resource.data.accessState == 'done')
+                        )
+                        // Cannot modify joinedWaitlistAt unless transitioning to waiting
+                        && (!('joinedWaitlistAt' in request.resource.data)
+                            || request.resource.data.joinedWaitlistAt == resource.data.joinedWaitlistAt
+                            || (resource.data.accessState == '01 - submit interest' && request.resource.data.accessState == '02 - waiting')
+                        )
+                    ));
+      allow delete: if request.auth != null
+                    && (request.auth.uid == userId || isAdmin());
+    }
+
+    // ─── User Contexts ───────────────────────────────────────────────────
+    // Create: only the user themselves (auth.uid == __userId)
+    // Read:   only the user themselves or admins
+    // Update: only the user themselves or admins. Prevent transferring context.
+    // Delete: only the user themselves or admins
+    match /userContexts/{contextId} {
+      allow create: if request.auth != null
+                    && request.resource.data.__userId == request.auth.uid;
+      allow read:   if request.auth != null
+                    && (resource.data.__userId == request.auth.uid || isAdmin());
+      allow update: if request.auth != null
+                    && (isAdmin() || (
+                        resource.data.__userId == request.auth.uid
+                        // Prevent users from transferring their userContext to another user
+                        && (!('__userId' in request.resource.data) || request.resource.data.__userId == resource.data.__userId)
+                    ));
+      allow delete: if request.auth != null
+                    && (resource.data.__userId == request.auth.uid || isAdmin());
+    }
+
+    // ─── Default deny ────────────────────────────────────────────────────
+    // Any collection not explicitly matched above is denied by default.
+    // This is Firestore's default behavior, but stating it explicitly
+    // ensures new collections aren't accidentally left open.
+  }
+}

@@ -1,0 +1,42 @@
+<form class="early-access-form" [formRoot]="surveyForm">
+  <div class="form-field-group">
+    <mat-label class="question">QUESTION_1 [What is your current role and what are you hoping to achieve?]</mat-label>
+    <mat-form-field class="question-one" appearance="outline">
+      <mat-label>QUESTION_1_SHORT_LABEL [Current role & goals]</mat-label>
+      <textarea #q1Text matInput cdkTextareaAutosize [formField]="questionOne" appHintVisibility [hintControl]="questionOne" [hintSiblingControl]="questionTwo" #q1Hint="hintVisibility"></textarea>
+      @if (q1Hint.showHint()) {
+      <mat-hint>
+        @if (q1Text.value?.length < 25) {
+        You've shared {{q1Text.value?.length || 0}} of 25 characters. If you could say a little more, that'd help us! 🙏
+        } @else {
+        Thank you! This helps us understand your context better! 🙏
+        }
+      </mat-hint>
+      }
+    </mat-form-field>
+  </div>
+  <div class="form-field-group">
+    <mat-label class="question">QUESTION_2 [What is the biggest hurdle preventing you from achieving this right now?]</mat-label>
+    <mat-form-field class="question-two" appearance="outline">
+      <mat-label>QUESTION_2_SHORT_LABEL [Biggest hurdle]</mat-label>
+      <textarea #q2Text matInput cdkTextareaAutosize [formField]="questionTwo" appHintVisibility [hintControl]="questionTwo" [hintCharThreshold]="100" [hintDebounceMs]="5000" #q2Hint="hintVisibility"></textarea>
+      @if (q2Hint.showHint() && questionOne().valid()) {
+      <mat-hint>
+        @if (q2Text.value?.length < 50) {
+        You've shared {{q2Text.value?.length || 0}} of 50 characters. Knowing your hurdles helps us build the right tools!
+        } @else {
+        Thank you! We're excited to see how we can help clear these hurdles.
+        }
+      </mat-hint>
+      }
+    </mat-form-field>
+  </div>
+  <button type="submit" class="btn continue-btn" [disabled]="!surveyForm().valid() || loading()">
+    @if (loading()) {
+    Submitting...
+    } @else {
+    Submit and Continue
+    <img src="https://icongr.am/feather/arrow-right.svg?size=20&color=ffffff">
+    }
+  </button>
+</form>

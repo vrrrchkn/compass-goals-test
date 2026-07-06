@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+
+  .counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .refresh-btn {
+    color: #1976d2;
+  }
+}

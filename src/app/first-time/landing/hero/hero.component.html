@@ -1,0 +1,19 @@
+<section class="hero-section stagger-container">
+  <div class="hero-content" animate.enter="animate-fade-in-up">
+    <h1 class="hero-title">Your Value Proposition Here</h1>
+    <div class="hero-subtitle">
+      <app-rotating-quotes [sentences]="sentences"></app-rotating-quotes>
+    </div>
+    <button class="cta-button" (click)="login.emit()" [disabled]="isLoading()">
+      @if (isLoading()) {
+        <mat-spinner diameter="20"></mat-spinner>
+        Signing in...
+      } @else {
+        Sign Up to Join
+      }
+    </button>
+  </div>
+  <div class="hero-visual" animate.enter="animate-fade-in-up">
+    <img src="/images/abstract.png" alt="Abstract illustration placeholder" />
+  </div>
+</section>

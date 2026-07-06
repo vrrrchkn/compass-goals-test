@@ -1,0 +1,92 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.hero-section {
+  width: 100%;
+  padding: 120px 20px;
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  @media (min-width: 900px) {
+    flex-direction: row;
+    text-align: left;
+    padding: 120px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-content {
+    flex: 1;
+    max-width: 500px;
+
+    .hero-title {
+      font-size: 3.5rem;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      font-family: 'Source Serif 4', serif;
+      margin-top: 0;
+      color: #111827;
+    }
+
+    .hero-subtitle {
+      margin-bottom: 40px;
+    }
+
+    .cta-button {
+      background-color: #0E7490;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 16px 32px;
+      font-size: 1.125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+
+      &:hover:not(:disabled) {
+        background-color: #155E75;
+        transform: translateY(-1px);
+      }
+
+      &:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+
+      &:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+
+      // Override the default Material spinner color to white so it's visible
+      // against the teal button background. ::ng-deep is needed because the
+      // spinner's internal SVG circle is inside a child component's shadow DOM.
+      ::ng-deep mat-spinner circle {
+        stroke: #FFFFFF !important;
+      }
+    }
+  }
+
+  .hero-visual {
+    flex: 1;
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    justify-content: center;
+
+    img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+  }
+}

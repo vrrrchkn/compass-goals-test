@@ -1,0 +1,96 @@
+:host {
+  display: block;
+}
+
+.early-access-form {
+  margin-top: 1em;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  .checkbox-error {
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+
+  .form-field-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: 20px;
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .question {
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 16px;
+      color: #4b5563;
+      line-height: 1.5;
+    }
+
+    mat-form-field {
+      width: 100%;
+
+      ::ng-deep .mdc-text-field--outlined {
+        background-color: #ffffff;
+        border-radius: 4px;
+        --mdc-outlined-text-field-focus-outline-color: #6e84f8;
+        --mdc-outlined-text-field-focus-label-text-color: #6e84f8;
+        --mdc-outlined-text-field-caret-color: #6e84f8;
+      }
+    }
+
+  }
+
+  button {
+    cursor: pointer;
+    margin-top: 30px;
+  }
+}
+
+.continue-btn {
+  margin: 18px 15px 15px 0;
+  border: 1px solid #8c9fff;
+  background-color: #6e84f8;
+  color: #f1f3ff;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  font-weight: 200;
+  display: flex;
+  align-items: center;
+  font-size: 1.1em;
+  padding: 10px 22px 10px;
+  transition: color 0.8s ease, border 0.8s ease;
+
+  >img {
+    margin: 0 3px 0 2px;
+    transition: margin 0.2s ease;
+  }
+
+  &[disabled] {
+    background-color: white;
+    border: 1px solid #d8d8d8;
+    color: #b2b6c7;
+    box-shadow: none;
+  }
+
+  &:hover {
+    >img {
+      margin: 0 0 0 5px;
+    }
+
+    &[disabled] {
+      >img {
+        margin: 0 3px 0 2px;
+      }
+    }
+  }
+
+  &:focus {
+    outline: 0;
+  }
+}

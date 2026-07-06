@@ -1,0 +1,9 @@
+{
+  "projects": {
+    "default": "compass-goals-test-dev",
+    "dev": "compass-goals-test-dev",
+    "prod": "compass-goals-test-prod"
+  },
+  "targets": {},
+  "etags": {}
+}

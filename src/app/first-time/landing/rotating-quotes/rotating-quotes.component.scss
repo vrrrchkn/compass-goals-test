@@ -1,0 +1,26 @@
+:host {
+  display: block;
+  min-height: 60px;
+  overflow: hidden;
+
+  p {
+    font-size: 1.25rem;
+    color: #4B5563;
+    line-height: 1.5;
+    margin: 0;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+
+    &.leaving {
+      opacity: 0;
+      transform: translateY(-16px);
+    }
+
+    &.entering {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,85 @@
+<div class="table-wrapper">
+  <table mat-table [dataSource]="dataSource()" 
+         matSort
+         [matSortActive]="sortActive()" 
+         [matSortDirection]="$any(sortDirection())"
+         (matSortChange)="sortChange.emit($event)">
+
+    <ng-container matColumnDef="userName">
+      <th mat-header-cell *matHeaderCellDef [mat-sort-header]="sortable() ? 'userName' : ''" [disabled]="!sortable()">Name</th>
+      <td mat-cell *matCellDef="let row">
+        <div class="user-info">
+          @if (row.user.photoURL) {
+            <img [src]="row.user.photoURL" alt="avatar" class="avatar" referrerpolicy="no-referrer" />
+          }
+          <span class="name">{{ row.user.name }}</span>
+        </div>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="questionOne">
+      <th mat-header-cell *matHeaderCellDef>Question One</th>
+      <td mat-cell *matCellDef="let row">
+        {{ row.context?.questionOne || 'N/A' }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="questionTwo">
+      <th mat-header-cell *matHeaderCellDef>Question Two</th>
+      <td mat-cell *matCellDef="let row">
+        {{ row.context?.questionTwo || 'N/A' }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="accessState">
+      <th mat-header-cell *matHeaderCellDef [mat-sort-header]="sortable() ? '_updatedAt' : ''" [disabled]="!sortable()">
+        @if (showFilter()) {
+          <button mat-button class="access-state-filter" [matMenuTriggerFor]="filterMenu" (click)="$event.stopPropagation()">
+            State
+            <mat-icon>filter_list</mat-icon>
+          </button>
+          <mat-menu #filterMenu="matMenu">
+            <button mat-menu-item (click)="filterChange.emit('ALL')"
+              [class.selected]="filterState() === 'ALL'">
+              All States
+            </button>
+            @for (option of accessOptions(); track option) {
+              <button mat-menu-item (click)="filterChange.emit(option)"
+                [class.selected]="filterState() === option">
+                <mat-icon [style.color]="getAccessStateColor(option)">{{ getAccessStateIcon(option) }}</mat-icon>
+                {{ formatAccessState(option) }}
+              </button>
+            }
+          </mat-menu>
+        } @else {
+          State
+        }
+      </th>
+      <td mat-cell *matCellDef="let row">
+        <div class="update-btn status-container" [matMenuTriggerFor]="accessStateMenu" aria-label="accessState">
+          <mat-icon [matTooltip]="row.user.accessState" [style.color]="getAccessStateColor(row.user.accessState)">{{
+            getAccessStateIcon(row.user.accessState) }}</mat-icon>
+          <span class="status-date">{{ getStateDate(row.user) | date:'MM.dd' }}</span>
+        </div>
+        <mat-menu #accessStateMenu="matMenu">
+          @for (option of accessOptions(); track option) {
+            <button mat-menu-item (click)="updateState.emit({user: row.user, key: 'accessState', value: option})">
+              <mat-icon [style.color]="getAccessStateColor(option)">{{ getAccessStateIcon(option) }}</mat-icon>
+              {{ formatAccessState(option) }}
+            </button>
+          }
+        </mat-menu>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns(); sticky: true"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns();"></tr>
+  </table>
+  
+  @if (dataSource().length === 0) {
+    <div class="empty-state">
+      <mat-icon>people_outline</mat-icon>
+      <p>No users to display.</p>
+    </div>
+  }
+</div>

@@ -1,0 +1,16 @@
+<div animate.enter="animate-fade-in" class="waitlist-content">
+  @if (positionText() && totalWaiting()) {
+  <h1 class="waitlist-header">
+    You are <span class="your-position">{{ positionText() }}</span> of {{ totalWaiting() }} on the waitlist
+  </h1>
+  } @else {
+  <h1 class="waitlist-header">
+    You are on the waitlist!
+  </h1>
+  }
+  <p>Thanks for signing up! We're personally onboarding our first cohort of users to ensure we understand your
+    context deeply and can provide a delightful experience. We'll be in touch soon! 😊</p>
+  <p>If you would really benefit from getting off the waitlist faster, send {{ outreachLeadName() }} an email at <a
+      [href]="'mailto:' + outreachLeadEmail()">{{ outreachLeadEmail() }}</a> explaining and we'll see what we can do!
+  </p>
+</div>

@@ -1,0 +1,11 @@
+<div class="list-header">
+  <div class="counts">
+    <app-admin-count-pill label="Interested" [value]="counts().submitInterest"></app-admin-count-pill>
+    <app-admin-count-pill label="Waitlist" [value]="counts().waiting"></app-admin-count-pill>
+    <app-admin-count-pill label="Consent" [value]="counts().consent"></app-admin-count-pill>
+    <app-admin-count-pill label="Done" [value]="counts().done"></app-admin-count-pill>
+  </div>
+  <button mat-button class="refresh-btn" (click)="refresh.emit()">
+    <mat-icon>refresh</mat-icon> Refresh Counts
+  </button>
+</div>
